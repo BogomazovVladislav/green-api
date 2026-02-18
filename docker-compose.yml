@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  whatsapp-go:
+    build:
+      context: ./whatsapp-go
+    environment:
+      - API_URL=API_URL
+    ports:
+      - "9000:9000"
+
+  whatsapp-node:
+    build:
+      context: ./whatsapp-node
+      dockerfile: backend/Dockerfile
+    depends_on:
+      - whatsapp-go
+    environment:
+      - GRPC_HOST=whatsapp-go:9000
+    ports:
+      - "3000:3000"

@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "whatsapp-go/proto";
+
+message InstanceRequest {
+  string idInstance       = 1;
+  string apiTokenInstance = 2;
+}
+
+message SendMessageRequest {
+  string phone            = 1;
+  string message          = 2;
+  string idInstance       = 3;
+  string apiTokenInstance = 4;
+}
+
+message SendFileByUrlRequest {
+  string phone            = 1;
+  string urlFile          = 2;
+  string fileName         = 3;
+  string idInstance       = 4;
+  string apiTokenInstance = 5;
+}
+
+message GetSettingsResponse {
+  string wid                                 = 1;
+  string countryInstance                     = 2;
+  string typeAccount                         = 3;
+  string webhookUrl                          = 4;
+  string webhookUrlToken                     = 5;
+  int32  delaySendMessagesMilliseconds       = 6;
+  string markIncomingMessagesReaded          = 7;
+  string markIncomingMessagesReadedOnReply   = 8;
+  string sharedSession                       = 9;
+  string outgoingWebhook                     = 10;
+  string outgoingMessageWebhook              = 11;
+  string outgoingAPIMessageWebhook           = 12;
+  string incomingWebhook                     = 13;
+  string deviceWebhook                       = 14;
+  string statusInstanceWebhook               = 15;
+  string stateWebhook                        = 16;
+  string enableMessagesHistory               = 17;
+  string keepOnlineStatus                    = 18;
+  string pollMessageWebhook                  = 19;
+  string incomingBlockWebhook                = 20;
+  string incomingCallWebhook                 = 21;
+  string editedMessageWebhook                = 22;
+  string deletedMessageWebhook               = 23;
+}
+
+message GetStateInstanceResponse {
+  string stateInstance = 1;
+}
+
+message SendMessageResponse {
+  string idMessage = 1;
+}
+
+message SendFileByUrlResponse {
+  string idMessage = 1;
+}
+
+service WhatsAppService {
+  rpc GetSettings       (InstanceRequest)         returns (GetSettingsResponse);
+  rpc GetStateInstance  (InstanceRequest)         returns (GetStateInstanceResponse);
+  rpc SendMessage       (SendMessageRequest)      returns (SendMessageResponse);
+  rpc SendFileByUrl     (SendFileByUrlRequest)    returns (SendFileByUrlResponse);
+}
